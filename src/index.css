@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-1: #2bff6e;
+  --accent-2: #0fe6c0;
+  --accent-3: #ff7a29;
+  --gunmetal: #3c4a44;
+  --gunmetal-light: #c4d1cb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html,
+body {
+  background: #020705;
+  color: #eafff2;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+  .custom-cursor {
+    display: none;
+  }
+}
+
+h1, h2, h3, h4, h5, .font-display {
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050f0b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2bff6e, #0fe6c0);
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgba(43, 255, 110, 0.35);
+  color: #fff;
+}
+
+/* Glassmorphism, tuned like a dim alien-tech visor panel */
+.glass {
+  background: rgba(43, 255, 110, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(43, 255, 110, 0.14);
+}
+
+.glass-strong {
+  background: rgba(5, 15, 11, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(43, 255, 110, 0.16);
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(90deg, #2bff6e, #0fe6c0 50%, #ffb627);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-move 6s ease infinite;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(57, 255, 138, 0.85);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0fe6c0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* Hex grid ambient background */
+.bg-hex {
+  background-image: var(--tw-bg-hex, none);
+}
+
+/* HUD corner-bracket frame, used on cards/panels for a sci-fi tech readout feel */
+.hud-frame {
+  position: relative;
+}
+.hud-frame::before,
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(196, 209, 203, 0.55);
+  border-image: linear-gradient(135deg, rgba(43, 255, 110, 0.9), rgba(196, 209, 203, 0.4)) 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+.hud-frame:hover::before,
+.hud-frame:hover::after {
+  opacity: 1;
+}
+
+/* Thin scanning glow line, for panels that want an "active readout" feel */
+.scanline {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scanline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, rgba(43, 255, 110, 0.08), transparent);
+  animation: scan 4s linear infinite;
+}
+
+/* Section container */
+.section {
+  position: relative;
+  padding: 8rem 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 5rem 1.25rem;
+  }
+}
+
+.eyebrow {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.magnetic-btn {
+  will-change: transform;
+}
+
+.gradient-border {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(43,255,110,0.65), rgba(196,209,203,0.25), rgba(15,230,192,0.35));
+}
+
+.gradient-border > div {
+  border-radius: 1.2rem;
+  background: #071410;
+}
+
+/* Metallic bezel ring, like an instrument dial housing — no symbol inside,
+   just the gunmetal ring + glowing core so it reads as "tech console" */
+.alien-ring {
+  position: relative;
+  border-radius: 9999px;
+  background: conic-gradient(from 180deg, #3c4a44, #c4d1cb 15%, #3c4a44 30%, #1a2420 55%, #3c4a44 70%, #c4d1cb 85%, #3c4a44 100%);
+  padding: 6px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 0 30px -6px rgba(43,255,110,0.35);
+}
+.alien-ring > * {
+  border-radius: 9999px;
+  display: block;
+  box-shadow: inset 0 0 0 2px rgba(2,7,5,0.6);
+}
+.alien-ring::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(43,255,110,0.25);
+  animation: pulse-core 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Faint circuit-maze texture for section backgrounds — pure line art,
+   no characters or logos, just alien-console wiring */
+.bg-circuit {
+  background-image: var(--tw-bg-circuit, none);
+}
+
+/* Vertical dual-strand accent line, used as a section divider —
+   evokes bio-tech cabling without depicting any character or symbol */
+.strand-divider {
+  position: relative;
+  width: 3px;
+}
+.strand-divider::before,
+.strand-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(43,255,110,0.5) 0px,
+    rgba(43,255,110,0.5) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+.strand-divider::before { left: 0; }
+.strand-divider::after { right: 0; }
